@@ -1,0 +1,5 @@
+# RF-DETR inference on CPU. For GPU training see requirements/README.md.
+rfdetr==1.14.2
+torch==2.16.0
+torchvision==0.29.2
+pytest==9.2.0

@@ -1,0 +1,6 @@
+# EasyOCR and the Tesseract wrapper. Tesseract itself is a separate program.
+easyocr==1.7.2
+pytesseract==0.3.13
+torch==2.16.0
+torchvision==0.29.2
+pytest==9.2.0

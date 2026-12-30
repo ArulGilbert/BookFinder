@@ -1,0 +1,10 @@
+split_file: datasets/annotations/open_shelves_split_v1.json
+data_root: datasets/open-shelves
+iou_thresholds: [0.5, 0.75]
+tune_iou: 0.5
+workers: 3   # kept low so a 16 GB laptop stays usable
+# Every combination is scored on dev only; the best F1 per method is then scored once on test.
+grid:
+  contours: {clahe: [2.0, 4.0], min_width: [0.012, 0.02], colour_weight: [0.0, 0.5, 1.0]}
+  lines: {min_width: [0.012, 0.02, 0.03], min_height: [0.2, 0.3], colour_weight: [0.0, 1.0]}
+  profile: {prominence: [0.06, 0.12, 0.2], min_width: [0.012, 0.02, 0.03], band_level: [0.35, 0.55], colour_weight: [0.0, 1.0]}

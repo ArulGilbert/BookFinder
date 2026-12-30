@@ -1,0 +1,75 @@
+# Listing a tool or format here does not mean the project has adopted it.
+
+# --- Secrets and local configuration ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Web ---
+# Commit dependency lockfiles; do not ignore them.
+node_modules/
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Build and test output ---
+build/
+dist/
+coverage/
+
+# --- Datasets: only documentation and license-cleared annotations are tracked ---
+/data/
+/datasets/*
+!/datasets/README.md
+!/datasets/annotations/
+
+# --- Experiment output ---
+/runs/
+/outputs/
+/experiments/**/runs/
+/experiments/**/outputs/
+
+# --- Model weights ---
+# Large, and often under their own licenses.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.ort
+*.tflite
+*.h5
+*.traineddata
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+
+# --- Editors and operating systems ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

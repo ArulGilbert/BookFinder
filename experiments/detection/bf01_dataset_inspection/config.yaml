@@ -1,0 +1,12 @@
+seed: 20261230
+test_fraction: 0.5
+near_duplicate_bits: 6        # maximum differing bits of a 64-bit difference hash
+small_image_pixels: 1000      # long side below this counts as too small to read
+library:
+  images: datasets/library-dataset/original_images_library.zip
+  annotations: datasets/library-dataset/library_books_annotations.csv
+shelfaura:
+  root: datasets/shelfaura/ShelfAura-Dataset-v1
+open_shelves:
+  root: datasets/open-shelves
+split_file: datasets/annotations/open_shelves_split_v1.json

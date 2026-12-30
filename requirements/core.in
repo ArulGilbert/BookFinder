@@ -1,0 +1,14 @@
+# Data inspection, OpenCV, matching, metrics, tests and notebooks (CPU only).
+opencv-python-headless==5.1.0.95
+numpy==2.4.6
+scipy==1.17.1
+RapidFuzz==4.0.1
+zxing-cpp==3.2.3
+onnxruntime==1.32.0
+pycocotools==2.0.11
+jiwer==4.0.0
+PyYAML
+matplotlib
+jupyterlab==4.7.0
+pytest==9.2.0
+ruff==0.17.8

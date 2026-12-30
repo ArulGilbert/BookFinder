@@ -1,0 +1,4 @@
+# PaddleOCR. Needs an older OpenCV than the other groups.
+paddleocr==3.8.0
+paddlepaddle==3.3.1
+pytest==9.2.0
