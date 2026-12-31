@@ -5,8 +5,7 @@
 | ID | Question | Why it matters | Suggestion |
 | --- | --- | --- | --- |
 | OQ-4 | Which wishlist entry methods are in the MVP? | Cover scanning and import add a lot of scope | Manual, ISBN and optional online search first |
-| OQ-5 | What will we train a releasable detector on? | None of the three inspected datasets allows it | Check the first-priority list in the [license register](DATASETS_AND_LICENSES.md); also photograph shelves yourself, without people |
-| OQ-6 | Do you have, or want to pay for, IEEE DataPort access? | Largest suitable dataset found | Check the free options first |
+| OQ-5 | What will we train a releasable detector on? | None of the three inspected datasets allows it | Download the chosen Roboflow sets listed in the [license register](DATASETS_AND_LICENSES.md) and confirm their licenses; also photograph shelves yourself, without people |
 | OQ-7 | May AGPL Ultralytics models be benchmarked outside the project? | They cannot ship in an Apache-licensed app | Use YOLOX for BF-06 instead |
 | OQ-8 | How should BF-25 (DeepSORT) be done, given that the original code is GPL-3.0? | It cannot be copied into the project | Compare BoT-SORT with ReID from `trackers`, or use a permissive reimplementation after review |
 | OQ-9 | Which Indian languages come first? | Model coverage differs by script (below) | Choose from languages you can read and verify |
@@ -18,6 +17,7 @@
 | OQ-1 | Code and small inference on the 16 GB laptop. Fine-tuning on Google Colab. The RTX 4050 laptop is available later for heavier work | 2026-12-30 |
 | OQ-2 | Fully offline scanning is the goal, reached step by step; not required in full for the first web release | 2026-12-30 |
 | OQ-3 | No user accounts in the MVP | 2026-12-30 |
+| OQ-6 | No IEEE DataPort access | 2026-12-30 |
 
 ### Indian-language model availability
 

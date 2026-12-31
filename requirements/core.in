@@ -7,6 +7,7 @@ zxing-cpp==3.2.3
 onnxruntime==1.32.0
 pycocotools==2.0.11
 jiwer==4.0.0
+pyarrow==27.0.0
 PyYAML
 matplotlib
 jupyterlab==4.7.0

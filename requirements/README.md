@@ -36,14 +36,14 @@ Virtual environments are not committed. They contain machine-specific paths, so 
 
    ```powershell
    .\.venv-core\Scripts\python.exe -m pytest
-   .\.venv-core\Scripts\python.exe scripts\download_datasets.py open-shelves shelfaura library-dataset
+   .\.venv-core\Scripts\python.exe scripts\download_datasets.py open-shelves shelfaura library-dataset book-spine-ocr
    .\.venv-core\Scripts\python.exe experiments\detection\bf01_dataset_inspection\run.py
    .\.venv-core\Scripts\python.exe experiments\detection\bf02_opencv_baseline\run.py
    ```
 
 The first set-up of all groups downloads several gigabytes. `pip cache purge` frees the download cache afterwards.
 
-Tesseract is a separate program and is only needed for BF-13.
+Tesseract is a separate program and is only needed to repeat BF-13: `winget install UB-Mannheim.TesseractOCR`. PaddleOCR and EasyOCR download their models on first use.
 
 ## NVIDIA laptop
 

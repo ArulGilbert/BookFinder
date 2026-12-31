@@ -1,0 +1,11 @@
+seed: 13
+shelfaura: datasets/shelfaura/ShelfAura-Dataset-v1
+spine_ocr: datasets/book-spine-ocr
+min_photo_side: 1000       # ShelfAura crops from smaller photos are skipped
+samples: {dev: 20, test: 75}   # per source
+long_side: [640, 1280]     # crops are resized so the longest side falls in this range
+rotations: [0, 90, 270]    # tried after turning the spine upright; 90 is counter-clockwise
+min_line_confidence: 0.3
+word_cutoff: 80            # a title word counts as read when an OCR word is at least this similar
+identify_titles: datasets/shelfaura/ShelfAura-Dataset-v1/book_metadata_master.csv
+identify_pool: 1000        # other titles each spine could be confused with

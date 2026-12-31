@@ -1,11 +1,13 @@
 # Experiment register
 
-As of 2026-12-30, two of 33 experiments are evaluated. The rest are **Proposed**.
+As of 2026-12-31, four of 33 experiments are evaluated. The rest are **Proposed**.
 
 | ID | Status | Result | Record |
 | --- | --- | --- | --- |
 | BF-01 | Evaluated | Three datasets inspected; leak-free split frozen; none can train a releasable detector | [Record](../experiments/detection/bf01_dataset_inspection/README.md) |
 | BF-02 | Evaluated | Best classical method: recall 0.36, precision 0.53 at IoU 0.5 on test. Baseline to beat | [Record](../experiments/detection/bf02_opencv_baseline/README.md) |
+| BF-13 | Evaluated, early look | PaddleOCR small identifies 0.88 of 150 titles, tiny 0.79, EasyOCR 0.61, Tesseract 0.47. Trying three rotations is essential | [Record](../experiments/ocr/bf13_ocr_comparison/README.md) |
+| BF-17 | Evaluated | Best title matcher: recall 0.93 at about 1 false alert per photo, 0.83 at about 0.1, on commercial OCR text | [Record](../experiments/matching/bf17_fuzzy_matching/README.md) |
 
 Status values: Proposed → Implemented → Executed → Evaluated → Accepted or Rejected. Writing the code only makes an experiment Implemented.
 
@@ -21,7 +23,7 @@ Every experiment follows the [benchmark protocol](../benchmarks/README.md) and [
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | BF-01 | Dataset inspection | Public data covers OCR and matching, but not spine localization for English shelves | LIB, SPINE candidates | Check files, annotations, classes, dimensions, duplicates and licenses; fix the splits | CPU | — | Done |
 | BF-02 | OpenCV baseline | Edges, lines and geometry separate upright, distinct spines but fail on similar colours, tilt and clutter | SHELF | Edge detection, contours, line detection, colour segmentation, geometric constraints, shelf and book boundary heuristics | CPU | BF-01 | Done |
-| BF-03 | RF-DETR detection | A fine-tuned detector clearly beats BF-02 on recall | SPINE, SHELF | Fine-tune Nano and Small; try Medium if justified | GPU-16 | BF-01 | Colab notebook, after BF-13 and BF-17 |
+| BF-03 | RF-DETR detection | A fine-tuned detector clearly beats BF-02 on recall | SPINE, SHELF | Fine-tune Nano and Small; try Medium if justified | GPU-16 | BF-01 | Colab notebook, when the training data arrives |
 | BF-04 | RF-DETR segmentation | Masks give better crops than boxes for tilted spines | SPINE with polygons | Fine-tune Seg-Nano and Seg-Small; compare downstream OCR with BF-03 | GPU-16 | BF-03 | Confirm polygon data |
 | BF-05 | SAM-assisted refinement | Prompting SAM 2 with detector boxes improves boundaries, but is too slow for phones | SHELF | Refine BF-03 boxes; also test as an annotation aid | GPU-6 or GPU-16 | BF-03 | — |
 | BF-06 | Alternative detectors | RF-DETR's advantage on COCO may not carry over to dense, thin spines | SPINE, SHELF | RT-DETR and a YOLO-family model; YOLOX is Apache-2.0, Ultralytics is AGPL-3.0 | GPU-16 | BF-03 | Resolve OQ-7 |
@@ -41,7 +43,7 @@ Every experiment follows the [benchmark protocol](../benchmarks/README.md) and [
 
 | ID | Experiment | Hypothesis | Data | Method | Compute | Needs | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| BF-13 | OCR comparison | PP-OCR mobile models beat Tesseract on stylized spines | SHELF transcriptions | PaddleOCR, Tesseract, EasyOCR on identical crops | CPU | BF-09 | — |
+| BF-13 | OCR comparison | PP-OCR mobile models beat Tesseract on stylized spines | SHELF transcriptions | PaddleOCR, Tesseract, EasyOCR on identical crops | CPU | BF-09 | Early look done; repeat on detector crops |
 | BF-14 | Detection + recognition combinations | Whole-spine recognition can skip text detection for simple spines | SHELF | Mix PP-OCRv5 and v6 detection and recognition tiers | CPU | BF-13 | — |
 | BF-15 | Multilingual and rotated text | Coverage and accuracy vary sharply by script | SHELF in target languages | Evaluate per language and orientation, using the language data actually shipped | CPU | BF-13 | Pick languages (OQ-9) |
 | BF-16 | OCR aggregation | Combining frames beats the single best frame | VIDEO | Voting, confidence weighting, alignment | CPU | BF-13, BF-22 | — |
@@ -50,8 +52,8 @@ Every experiment follows the [benchmark protocol](../benchmarks/README.md) and [
 
 | ID | Experiment | Hypothesis | Data | Method | Compute | Needs | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| BF-17 | Exact and fuzzy matching | Fuzzy matching handles most OCR noise for small wishlists | LIB | Normalization, exact match, RapidFuzz scorers | CPU | BF-01 | Can start straight after BF-01 |
-| BF-18 | Title and author | Author evidence cuts false matches for short or common titles | LIB | Weighted evidence; handle a missing author | CPU | BF-17 | — |
+| BF-17 | Exact and fuzzy matching | Fuzzy matching handles most OCR noise for small wishlists | LIB | Normalization, exact match, RapidFuzz scorers | CPU | BF-01 | Done |
+| BF-18 | Title and author | Author evidence cuts false matches for short or common titles, and recovers unread titles | LIB | Weighted evidence; handle a missing author | CPU | BF-17 | **Ready to start** |
 | BF-19 | ISBN and barcode | Rarely useful on spines; useful for covers and adding books | Own cover photos | zxing-cpp, checksum validation, OCR'd ISBNs | CPU | — | — |
 | BF-20 | Embedding matching | Helps when OCR is badly incomplete, but costs memory | LIB | Text and image-text embeddings compared with BF-18 | CPU or GPU-6 | BF-18 | — |
 | BF-21 | Global assignment | Helps when similar titles compete; adds little for small wishlists | LIB | SciPy linear sum assignment with a "no match" option | CPU | BF-18 | — |
@@ -85,7 +87,7 @@ Every experiment follows the [benchmark protocol](../benchmarks/README.md) and [
 
 ## Proposed execution order
 
-1. **Data and baseline:** BF-01, BF-02 (done). Then an early look at BF-13, and BF-17 on Library Dataset text, while training data is chosen.
+1. **Data and baseline:** BF-01, BF-02, BF-17 and an early look at BF-13 (done). Then BF-18, while training data is downloaded.
 2. **Feasibility spike:** a small part of BF-30 with an untuned model on a real phone, to test the offline PWA assumption early.
 3. **Detection:** BF-03, BF-07, BF-06, BF-04, BF-05.
 4. **Crops and OCR:** BF-09, BF-13, BF-11, BF-08, BF-14, BF-10, BF-12, BF-15.

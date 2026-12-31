@@ -14,11 +14,12 @@ Python 3.12, one virtual environment per group (see [TD-003](TECHNICAL_DECISIONS
 | `.venv-paddle` | paddleocr 3.8.0, paddlepaddle 3.3.1 | Yes; uses OpenCV 4.10 |
 | `.venv-easyocr` | easyocr 1.7.2 | Yes |
 
-Only `core` has been used for real work so far. The others import, but no model has been run in them.
+`core`, `paddle` and `easyocr` have been used for real work. `detection` and `tracking` import, but no model has been run in them.
 
 Notes:
 
-- Tesseract is a separate program; `pytesseract` 0.3.13 only calls it. It is not installed.
+- Tesseract is a separate program; `pytesseract` 0.3.13 only calls it. Version 5.4.0 is installed on the current laptop.
+- PaddleOCR needs `enable_mkldnn=False` with paddlepaddle 3.3.1 on the current laptop; otherwise it stops with `NotImplementedError`.
 - For GPU training on Windows, install PyTorch from the CUDA index on pytorch.org; the default Windows wheel is CPU-only.
 - OpenCV 5 is a new major version. Many tutorials target OpenCV 4.
 - `trackers` installs `opencv-python` as a dependency. Do not add the headless build to the same environment.

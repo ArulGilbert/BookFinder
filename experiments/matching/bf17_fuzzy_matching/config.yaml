@@ -1,0 +1,10 @@
+annotations: datasets/library-dataset/library_books_annotations.csv
+catalogue: datasets/library-dataset/library_books.csv
+seed: 17
+test_fraction: 0.5
+distractors: 3000          # catalogue books used as wishlist entries that are mostly not on the shelf
+false_step: 3              # false alerts are measured on every third spine, to save time
+wishlist_size: 50          # false alerts are scaled to a wishlist of this size
+false_alerts_per_photo: [0.1, 1.0]
+word_cutoff: 75            # a title word counts as seen when an OCR word is at least this similar
+workers: 3

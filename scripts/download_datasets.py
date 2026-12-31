@@ -1,7 +1,7 @@
 """Download the research datasets into datasets/ and verify their checksums.
 
 Uses only the standard library:
-    python scripts/download_datasets.py open-shelves shelfaura library-dataset
+    python scripts/download_datasets.py open-shelves shelfaura library-dataset book-spine-ocr
 
 Read docs/DATASETS_AND_LICENSES.md first. These files must not be committed or redistributed.
 """
@@ -20,6 +20,9 @@ LIBRARY_IMAGES = (
     "https://cvcuab-my.sharepoint.com/:u:/g/personal/allabres_cvc_uab_cat/"
     "EeLjfNfMHItDps97t7xZ7UgBW-xBnuewRbHGEUmGsMpEFg?e=Fnn2Eq&download=1"
 )
+SPINE_OCR = (
+    "https://huggingface.co/datasets/quist99/book-spine-ocr/resolve/2721a93cd51e1e9319057a8c0b35c0db28cdfcac/full/"
+)
 # dataset -> (file name, URL, SHA-256, extract)
 DATASETS: dict[str, list[tuple[str, str, str, bool]]] = {
     "open-shelves": [
@@ -37,6 +40,20 @@ DATASETS: dict[str, list[tuple[str, str, str, bool]]] = {
             "e907454f22a46abaeb8736a9eae0460a377dfc212a1b02c778b294555327a632",
             True,
         )
+    ],
+    "book-spine-ocr": [
+        (
+            "validation.parquet",
+            SPINE_OCR + "validation-00000-of-00001.parquet",
+            "877ca026dcda666ffa944ac44b3ae1ea5fd2337a8c79ce74ca037c7538683a85",
+            False,
+        ),
+        (
+            "test.parquet",
+            SPINE_OCR + "test-00000-of-00001.parquet",
+            "da73364c4782dba81045ca5f2713742de6c2c46fb109b498b5983c90b866935b",
+            False,
+        ),
     ],
     "library-dataset": [
         (
